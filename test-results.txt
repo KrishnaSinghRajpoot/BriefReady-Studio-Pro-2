@@ -1,0 +1,43 @@
+PASS: Detect explicit website requirement
+PASS: Detect optional payments
+PASS: Detect excluded login
+PASS: Detect conflicting feature requests
+PASS: Detect multiple budget mentions
+PASS: Detect multiple delivery deadlines
+PASS: Detect budget range
+PASS: Detect missing budget
+PASS: Detect missing deadline
+PASS: Detect vague visual expectations
+PASS: Verify every confirmed source quote
+PASS: Do not confirm a question as a requirement
+PASS: Prioritise critical questions
+PASS: Avoid duplicate questions
+PASS: Detect design project category
+PASS: Detect content ownership
+PASS: Handle empty input without crashing
+PASS: Generate editable project brief
+
+==========================
+BRIEFREADY ENGINE TESTS
+==========================
+Passed: 18
+Failed: 0
+Total: 18
+PASS: Six dimensions
+PASS: Weights total 100
+PASS: Missing budget cap
+PASS: Clarification improves score
+PASS: Budget resolved
+PASS: Deadline resolved
+PASS: Source preserved
+PASS: Conflicting budgets capped
+PASS: Blank reply rejected
+PASS: Long reply rejected
+PASS: Markdown preserves reviewed brief
+PASS: Client message includes project name
+Round 3: 12/12 passed
+PASS: Deliver in 3 weeks.
+PASS: Deliver within 21 days.
+PASS: Post-launch support is required for 30 days.
+PASS: Maintenance will be provided within 30 days.
+PASS: Distinct delivery deadlines remain flagged

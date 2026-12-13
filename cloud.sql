@@ -1,0 +1,13 @@
+create table public.br_projects(id uuid primary key default gen_random_uuid(),owner uuid not null references auth.users(id),name text not null,request text not null,updated_at timestamptz not null default now());
+create table public.br_members(project_id uuid references public.br_projects(id) on delete cascade,user_id uuid references auth.users(id) on delete cascade,primary key(project_id,user_id));
+alter table public.br_projects enable row level security;
+alter table public.br_members enable row level security;
+create function public.br_owner(p uuid) returns boolean language sql stable security definer set search_path='' as $$ select exists(select 1 from public.br_projects where id=p and owner=auth.uid()) $$;
+create function public.br_access(p uuid) returns boolean language sql stable security definer set search_path='' as $$ select public.br_owner(p) or exists(select 1 from public.br_members where project_id=p and user_id=auth.uid()) $$;
+create policy project_read on public.br_projects for select to authenticated using(owner=auth.uid() or public.br_access(id));
+create policy project_create on public.br_projects for insert to authenticated with check(owner=auth.uid());
+create policy project_update on public.br_projects for update to authenticated using(public.br_access(id)) with check(public.br_access(id));
+create policy member_read on public.br_members for select to authenticated using(public.br_access(project_id));
+create policy member_add on public.br_members for insert to authenticated with check(public.br_owner(project_id));
+revoke update on public.br_projects from authenticated;
+grant update(name,request,updated_at) on public.br_projects to authenticated;

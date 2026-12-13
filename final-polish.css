@@ -1,0 +1,394 @@
+
+/* =========================================
+   BRIEFREADY STUDIO PRO 2.0
+   FINAL DESIGN SYSTEM
+========================================= */
+
+:root {
+    --br-accent: #5eead4;
+    --br-purple: #a78bfa;
+    --br-border: rgba(148, 163, 184, 0.15);
+    --br-surface: #111b29;
+    --br-muted: #94a3b8;
+    --br-text: #edf4ff;
+}
+
+/* GLOBAL FINISH */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    background: rgba(45, 212, 191, 0.3);
+    color: white;
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #334155 #0b111d;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    background: rgba(9, 15, 26, 0.94);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--br-border);
+}
+
+.navbar a {
+    transition:
+        color 180ms ease,
+        background 180ms ease;
+}
+
+.navbar a:hover {
+    color: var(--br-accent);
+}
+
+.navbar a[aria-current="page"] {
+    color: var(--br-accent);
+}
+
+/* TYPOGRAPHY */
+
+h1, h2, h3 {
+    letter-spacing: -0.035em;
+}
+
+h1 {
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+/* BUTTONS */
+
+button,
+.btn {
+    transition:
+        transform 180ms ease,
+        background 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+button:not(:disabled):hover,
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+button:not(:disabled):active,
+.btn:active {
+    transform: translateY(0);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--br-accent);
+    outline-offset: 4px;
+}
+
+/* INPUTS */
+
+input,
+textarea,
+select {
+    max-width: 100%;
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--br-accent);
+    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.09);
+    outline: none;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input[type="checkbox"] {
+    accent-color: #14b8a6;
+}
+
+/* CARD DETAILS */
+
+.card,
+.feature-card,
+.project-card,
+.cloud-card,
+.studio-card {
+    border-radius: 20px;
+    transition:
+        border-color 200ms ease,
+        box-shadow 200ms ease;
+}
+
+.feature-card:hover,
+.project-card:hover,
+.cloud-card:hover {
+    border-color: rgba(94, 234, 212, 0.35);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.15);
+}
+
+/* PROJECT CARDS */
+
+.project-card,
+.cloud-project-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.project-card:hover,
+.cloud-project-card:hover {
+    background-color: rgba(45, 212, 191, 0.05);
+}
+
+.project-card.active,
+.cloud-project-card.active {
+    border-color: var(--br-accent);
+}
+
+/* HYBRID INTELLIGENCE */
+
+#aiPanel {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    border-radius: 24px;
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(124, 58, 237, 0.12),
+            transparent 55%
+        ),
+        #111827;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+}
+
+#aiPanel h2 {
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.2;
+}
+
+#aiPanel .ai-description {
+    line-height: 1.75;
+}
+
+#aiPanel .ai-badge {
+    letter-spacing: 0.12em;
+    font-size: 11px;
+}
+
+#aiPanel .ai-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+#aiPanel .ai-metrics > div {
+    min-width: 0;
+    border-radius: 16px;
+    background: rgba(9, 15, 26, 0.6);
+    border: 1px solid rgba(167, 139, 250, 0.14);
+    padding: 20px;
+}
+
+#aiPanel .ai-metrics small {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+}
+
+#aiPanel .ai-metrics strong {
+    display: block;
+    overflow-wrap: anywhere;
+    margin-top: 8px;
+}
+
+#aiPanel .ai-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#aiPanel .ai-actions button {
+    min-height: 46px;
+}
+
+#aiStatus {
+    border-radius: 12px;
+    line-height: 1.6;
+}
+
+#aiPanel .ai-track {
+    overflow: hidden;
+    border-radius: 100px;
+    background: rgba(148, 163, 184, 0.15);
+}
+
+#aiProgress {
+    border-radius: 100px;
+    background: linear-gradient(
+        90deg,
+        #7c3aed,
+        #a78bfa,
+        #5eead4
+    );
+    transition: width 350ms ease;
+}
+
+#aiOutput {
+    overflow-wrap: anywhere;
+    line-height: 1.75;
+    border-radius: 16px;
+}
+
+#aiPanel .ai-notice {
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* CLOUD WORKSPACE */
+
+.cloud-grid > *,
+.cloud-layout > *,
+.project-workspace {
+    min-width: 0;
+}
+
+.cloud-grid,
+.cloud-layout {
+    align-items: start;
+}
+
+.cloud-hero h1 {
+    font-size: clamp(32px, 5vw, 64px);
+    line-height: 1.1;
+}
+
+.cloud-hero p {
+    line-height: 1.8;
+}
+
+.cloud-hero svg {
+    flex-shrink: 0;
+}
+
+/* READINESS AND ANALYSIS */
+
+.readiness-card,
+.analysis-card {
+    border-radius: 20px;
+}
+
+.progress-bar,
+.score-bar {
+    overflow: hidden;
+    border-radius: 100px;
+}
+
+.progress-bar > *,
+.score-bar > * {
+    border-radius: inherit;
+    transition: width 450ms ease;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 900px) {
+
+    .cloud-grid,
+    .cloud-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #aiPanel {
+        padding: 24px;
+    }
+
+    #aiPanel .ai-metrics {
+        gap: 10px;
+    }
+
+    #aiPanel .ai-metrics > div {
+        padding: 16px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: clamp(28px, 8vw, 40px);
+    }
+
+    #aiPanel {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    #aiPanel .ai-metrics {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #aiPanel .ai-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #aiPanel .ai-actions button {
+        width: 100%;
+    }
+
+    input,
+    textarea,
+    select {
+        font-size: 16px;
+    }
+
+    .cloud-hero {
+        padding: 24px;
+    }
+
+    .cloud-hero h1 {
+        font-size: 36px;
+    }
+
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+/* END OF FINAL DESIGN SYSTEM */

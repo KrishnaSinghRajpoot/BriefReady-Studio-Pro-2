@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Collaboration | BriefReady Studio Pro</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="premium.css">
+    <link rel="stylesheet" href="cloud-premium.css">
+<script defer src="cloud-premium.js"></script>
+<link rel="stylesheet" href="final-polish.css">
+<link rel="stylesheet" href="navigation-final.css">
+<script defer src="navigation-final.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(
+                ellipse at top right,
+                #142c43,
+                #080e1b 65%
+            );
+            color: #e8eef8;
+            font-family: Inter, Arial, sans-serif;
+        }
+
+        .cloud-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 5%;
+            border-bottom: 1px solid #253247;
+            background: #0b1220;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .cloud-brand {
+            color: white;
+            font-size: 23px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .cloud-brand span {
+            color: #2dd4bf;
+        }
+
+        .cloud-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .cloud-links a {
+            color: #a5b4c8;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .cloud-links a:hover {
+            color: #2dd4bf;
+        }
+
+        .cloud-container {
+            max-width: 1400px;
+            margin: auto;
+            padding: 45px 25px;
+        }
+
+        .cloud-tag {
+            display: inline-block;
+            background: #103c3c;
+            color: #5eead4;
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .cloud-heading {
+            font-size: clamp(30px, 5vw, 46px);
+            margin: 20px 0 10px;
+            letter-spacing: -1.5px;
+        }
+
+        .cloud-description {
+            color: #94a3b8;
+            line-height: 1.7;
+            max-width: 700px;
+        }
+
+        .cloud-status {
+            padding: 14px 18px;
+            border: 1px solid #284759;
+            border-radius: 12px;
+            background: #102331;
+            color: #99f6e4;
+            margin: 25px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .cloud-status.error {
+            background: #321c28;
+            border-color: #743b4b;
+            color: #fda4af;
+        }
+
+        .cloud-card {
+            background: #101a2b;
+            border: 1px solid #27364c;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 15px 40px #00000020;
+            min-width: 0;
+        }
+
+        .cloud-card h2,
+        .cloud-card h3 {
+            margin-top: 0;
+            color: #f1f5f9;
+        }
+
+        .cloud-card p {
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .auth-panel {
+            max-width: 480px;
+            margin: 40px auto;
+            padding: 35px;
+        }
+
+        .cloud-container label {
+            display: block;
+            color: #cbd5e1;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 18px 0 8px;
+        }
+
+        .cloud-container input,
+        .cloud-container textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #34445b;
+            background: #0a1220;
+            color: #f1f5f9;
+            border-radius: 10px;
+            outline: none;
+            font: inherit;
+        }
+
+        .cloud-container input:focus,
+        .cloud-container textarea:focus {
+            border-color: #2dd4bf;
+            box-shadow: 0 0 0 3px #2dd4bf15;
+        }
+
+        .cloud-container textarea {
+            min-height: 230px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        .cloud-container button {
+            border: 1px solid #34445b;
+            background: #1b293d;
+            color: #e2e8f0;
+            padding: 12px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .cloud-container button:hover {
+            border-color: #2dd4bf;
+            background: #243b4c;
+        }
+
+        .cloud-container button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .cloud-container .primary {
+            background: linear-gradient(135deg, #2dd4bf, #14b8a6);
+            color: #042f2e;
+            border-color: transparent;
+        }
+
+        .cloud-container .primary:hover {
+            background: #5eead4;
+        }
+
+        .cloud-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .account-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .account-id {
+            font-size: 12px;
+            color: #94a3b8;
+            overflow-wrap: anywhere;
+            margin-top: 8px;
+        }
+
+        .cloud-grid {
+            display: grid;
+            grid-template-columns: 280px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .project-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .project-list button {
+            text-align: left;
+            width: 100%;
+            padding: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .project-list button.selected {
+            border-color: #2dd4bf;
+            background: #123d40;
+        }
+
+        .project-list small {
+            display: block;
+            color: #94a3b8;
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .cloud-divider {
+            border: none;
+            border-top: 1px solid #29384d;
+            margin: 30px 0;
+        }
+
+        .cloud-result {
+            background: #090f1c;
+            border: 1px solid #27364c;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-family: inherit;
+            line-height: 1.7;
+            color: #cbd5e1;
+        }
+
+        .cloud-footer {
+            text-align: center;
+            padding: 35px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 850px) {
+            .cloud-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cloud-container {
+                padding: 25px 15px;
+            }
+
+            .cloud-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="cloud-nav">
+        <a class="cloud-brand" href="index.html">
+            BriefReady<span>.</span>
+        </a>
+
+        <div class="cloud-links">
+            <a href="index.html">Home</a>
+            <a href="features.html">Features</a>
+            <a href="workspace.html">Workspace</a>
+            <a href="projects.html">My Projects</a>
+            <a href="about.html">Technology</a>
+        </div>
+    </nav>
+
+    <main class="cloud-container">
+
+        <span class="cloud-tag">
+            BRIEFREADY CLOUD
+        </span>
+
+        <h1 class="cloud-heading">
+            Better briefs. Together.
+        </h1>
+
+        <p class="cloud-description">
+            Create shared project workspaces, collaborate with
+            your team, refine client requirements and analyse
+            project readiness from one connected dashboard.
+        </p>
+
+        <div id="status"
+             class="cloud-status"
+             role="status"
+             aria-live="polite">
+            Connecting to BriefReady Cloud...
+        </div>
+
+        <!-- Authentication -->
+
+        <section id="authPanel"
+                 class="cloud-card auth-panel"
+                 hidden>
+
+            <h2>Welcome to BriefReady</h2>
+
+            <p>
+                Sign in to access your shared projects
+                and cloud workspace.
+            </p>
+
+            <form id="authForm">
+
+                <label for="email">Email address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <div class="cloud-actions">
+
+                    <button
+                        type="submit"
+                        id="login"
+                        class="primary">
+                        Sign in
+                    </button>
+
+                    <button
+                        type="button"
+                        id="signup">
+                        Create account
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Cloud Dashboard -->
+
+        <section id="dashboard" hidden>
+
+            <div class="cloud-card account-bar">
+
+                <div>
+                    <h3>Team Workspace</h3>
+
+                    <div id="accountEmail"></div>
+
+                    <div class="account-id">
+                        Account ID:
+                        <span id="accountId"></span>
+                    </div>
+                </div>
+
+                <div class="cloud-actions">
+
+                    <button id="copyId">
+                        Copy account ID
+                    </button>
+
+                    <button id="logout">
+                        Sign out
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="cloud-grid">
+
+                <!-- Project Sidebar -->
+
+                <aside class="cloud-card">
+
+                    <h3>Your cloud projects</h3>
+
+                    <p>
+                        Access projects you own or have
+                        been invited to collaborate on.
+                    </p>
+
+                    <div class="cloud-actions">
+
+                        <button
+                            id="newProject"
+                            class="primary">
+                            + New project
+                        </button>
+
+                        <button id="refresh">
+                            Refresh
+                        </button>
+
+                    </div>
+
+                    <div
+                        id="list"
+                        class="project-list">
+                    </div>
+
+                </aside>
+
+                <!-- Project Editor -->
+
+                <section class="cloud-card">
+
+                    <h2>Project workspace</h2>
+
+                    <p>
+                        Manage project requirements and keep
+                        your team aligned.
+                    </p>
+
+                    <input type="hidden" id="pid">
+
+                    <label for="project">
+                        Project name
+                    </label>
+
+                    <input
+                        id="project"
+                        placeholder="Enter your project name"
+                    >
+
+                    <label for="request">
+                        Client requirements
+                    </label>
+
+                    <textarea
+                        id="request"
+                        placeholder="Enter your client's project requirements here..."
+                    ></textarea>
+
+                    <div class="cloud-actions">
+
+                        <button id="import">
+                            Import local draft
+                        </button>
+
+                        <button
+                            id="create"
+                            class="primary">
+                            Create cloud project
+                        </button>
+
+                        <button
+                            id="update"
+                            class="primary"
+                            disabled>
+                            Save changes
+                        </button>
+
+                        <button id="analyse">
+                            Analyse readiness
+                        </button>
+
+                    </div>
+
+                    <hr class="cloud-divider">
+
+                    <h3>Team collaboration</h3>
+
+                    <p>
+                        Project owners can invite another
+                        registered BriefReady user using
+                        their account ID.
+                    </p>
+
+                    <label for="member">
+                        Collaborator account ID
+                    </label>
+
+                    <input
+                        id="member"
+                        placeholder="Paste collaborator UUID"
+                    >
+
+                    <div class="cloud-actions">
+
+                        <button id="invite" disabled>
+                            Add collaborator
+                        </button>
+
+                    </div>
+
+                    <hr class="cloud-divider">
+
+                    <h3>Intelligent project analysis</h3>
+
+                    <p>
+                        Analyse your current requirements
+                        using the BriefReady readiness engine.
+                    </p>
+
+                    <pre
+                        id="result"
+                        class="cloud-result">Your analysis will appear here.</pre>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="cloud-footer">
+        BriefReady Studio Pro 2.0 · Cloud Collaboration
+        · Built by Prompt Pirates
+    </footer>
+
+       <script src="engine.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="collaboration.js"></script>
+
+    <script type="module" src="ai.js"></script>
+
+</body>
+</html>
