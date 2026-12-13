@@ -1,204 +1,605 @@
+# BriefReady Studio Pro 2.0
 
-# BriefReady V2
+**Clarity before creation.**
 
-### Clarity Before Creation
+An evidence-linked project readiness platform for freelancers, developers and agencies.
 
-An evidence-linked project brief analysis platform that
-transforms vague client requests into structured,
-reviewable and actionable project specifications.
+**CodeAstra — Round 3 | Team Prompt Pirates**
 
-Built for Code Astra — Round 2: The Build.
+![Version](https://img.shields.io/badge/Version-2.0-blue)
+![Tests](https://img.shields.io/badge/Tests-43%2F43_Passed-brightgreen)
+![Deployment](https://img.shields.io/badge/Deployment-GitHub_Pages-success)
+![AI](https://img.shields.io/badge/AI-On--Device-purple)
+![Database](https://img.shields.io/badge/Database-Supabase-green)
 
-## Team Prompt Pirates
+## Live Demo
 
-- Krishna Singh
-- Divyanshu Gupta
+- [Launch BriefReady Studio Pro 2.0](https://krishnasinghrajpoot.github.io/BriefReady-Studio-Pro-2/)
+- [GitHub Repository](https://github.com/krishnasinghrajpoot/BriefReady-Studio-Pro-2)
+
+![BriefReady Workflow](flow.svg)
+
+---
 
 ## Problem Statement
 
-Freelancers, developers and agencies often receive vague
-client requests with incomplete requirements, undefined
-budgets, unclear deadlines and conflicting expectations.
+Client requirements often arrive as informal messages containing incomplete scope, unclear budgets, uncertain deadlines and contradictory expectations.
 
-BriefReady helps identify these problems before
-development begins.
+Starting development without resolving these issues can result in:
 
-## Implemented Features
+- Scope creep
+- Unnecessary development work
+- Budget overruns
+- Missed deadlines
+- Miscommunication between clients and developers
+- Repeated revisions
 
-- Contextual rule-based requirement extraction
-- Confirmed, unclear and missing requirement classification
-- Optional feature detection
-- Explicit exclusion detection
-- Potential scope conflict detection
-- Budget and deadline extraction
-- Multiple budget and deadline warnings
-- Exact source evidence integrity checking
-- Original request highlighting
-- Project category detection
-- Prioritised clarification questions
-- Interactive deliverables checklist
-- Editable project brief generation
-- Clipboard export
-- Local project history
-- Saved draft reopening and deletion
-- Responsive user interface
-- Independent automated engine tests
+BriefReady addresses these challenges by transforming unstructured client requests into structured, actionable and evidence-linked project briefs.
 
-## Technology Stack
+## Our Solution
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- SVG
-- Browser Local Storage
-- Lucide Icons
-- Google Fonts
-- Node.js for automated testing only
+BriefReady Studio Pro 2.0 combines deterministic requirement analysis, explainable readiness scoring, optional on-device artificial intelligence and authenticated cloud collaboration.
 
-## Architecture
+Instead of simply summarizing a client request, BriefReady identifies what is confirmed, what is missing, what needs clarification and what could create problems during development.
 
-    Client Request
-          |
-          v
-    Input Validation
-          |
-          v
-    Independent Analysis Engine
-          |
-          +-- Contextual Requirement Rules
-          +-- Optional and Negative Scope Rules
-          +-- Ambiguity Detection
-          +-- Missing Decision Rules
-          +-- Potential Conflict Detection
-          |
-          v
-    Source Evidence Integrity Check
-          |
-          v
-    Structured Analysis Object
-          |
-          +-- Interactive User Interface
-          +-- Prioritised Questions
-          +-- Deliverables Checklist
-          +-- Editable Project Brief
-          +-- Local Project History
+The platform helps teams establish a shared understanding before implementation begins.
 
-## Project Structure
+---
 
-    BriefReady/
-    |-- index.html
-    |-- style.css
-    |-- engine.js
-    |-- script.js
-    |-- tests.js
-    |-- hero.svg
-    |-- README.md
-    |-- .gitignore
+## Key Features
 
-## Run Locally
+### 1. Intelligent Requirement Analysis
 
-1. Clone or download the repository.
-2. Open the project folder in VS Code.
-3. Open index.html using Live Server.
+Automatically identifies:
 
-No backend, database or API key is required.
+- Functional requirements
+- Project scope
+- Budget constraints
+- Delivery deadlines
+- Optional features
+- Explicit exclusions
+- Missing decisions
+- Contradictory requirements
 
-## Run Automated Tests
+### 2. Explainable Readiness Score
 
-Install Node.js and execute:
+Generates a project readiness score between 0 and 100 using six independently weighted components.
 
-    node tests.js
+| Component | Maximum Points |
+|-----------|---------------:|
+| Scope | 25 |
+| Budget | 15 |
+| Timeline | 15 |
+| Decisions | 20 |
+| Clarity | 15 |
+| Conflicts | 10 |
+| **Total** | **100** |
 
-The test suite contains 18 automated test cases covering
-requirement extraction, optional features, exclusions,
-conflicts, budget and deadline detection, evidence
-integrity and brief generation.
+The scoring engine also applies safeguards:
 
-Browser interaction testing must be performed separately.
+- Missing scope caps readiness at 39.
+- Detected conflicts cap readiness at 69.
+- Missing budget or timeline caps readiness at 79.
 
-## Privacy
+The score represents decision completeness rather than a guaranteed probability of project success.
 
-Project analysis takes place directly in the browser.
+### 3. Evidence-Linked Analysis
 
-Projects are stored locally only when the user chooses
-to save them. Users can delete individual saved projects
-or clear the entire project history.
+Findings are connected to supporting statements from the original client request.
 
-External services provide fonts and icons.
+This allows users to review the reasoning behind the analysis instead of relying on unexplained automated conclusions.
 
-Avoid saving sensitive information on shared devices.
+### 4. Smart Clarification Questions
 
-## Changes from Round 1
+Generates context-specific questions that help resolve missing information before development begins.
 
-The original proposal considered Next.js, React,
-Tailwind CSS, Claude API and Zod.
+Questions are based on the project requirements, exclusions and outstanding decisions.
 
-The Round 2 implementation uses a modular browser-based
-JavaScript architecture to reduce external dependencies,
-simplify deployment and make analysis deterministic.
+### 5. Client Reply Re-analysis
 
-This approach sacrifices some natural-language
-understanding in favour of a focused working prototype.
+Users can enter additional replies received from their clients and preview their impact.
 
-## Current Limitations
+The platform allows users to:
 
-- The engine is rule-based, not an external AI model.
-- Complex language and unusual phrasing may be misclassified.
-- Source evidence matching does not prove semantic accuracy.
-- Multiple monetary amounts or deadlines may represent
-  separate milestones rather than actual contradictions.
-- The application requires human review.
-- Saved projects are local to the current browser.
-- No cross-device synchronisation is implemented.
+- Compare previous and updated readiness scores.
+- Identify resolved decisions.
+- Review remaining uncertainties.
+- Preview changes before applying them.
+- Preserve the original client request.
+
+### 6. Professional Document Exports
+
+BriefReady supports:
+
+- Markdown project specifications
+- Printable PDF reports through browser Save as PDF
+- Share-ready client clarification messages
+- Structured project briefs
+- Deliverables checklists
+
+### 7. Cloud Collaboration
+
+Authenticated users can create and share project workspaces through Supabase.
+
+Cloud functionality includes:
+
+- Email-based authentication
+- Persistent project storage
+- Shared project access
+- Owner-controlled collaborator management
+- Project editing
+- Access-controlled database operations
+
+### 8. On-Device Artificial Intelligence
+
+BriefReady integrates Qwen 2.5 0.5B Instruct through WebLLM and WebGPU.
+
+The optional AI layer provides advisory assistance with:
+
+- Requirement interpretation
+- Additional clarification questions
+- Potential project risks
+- Evidence-linked suggestions
+
+AI inference runs locally inside a compatible browser without requiring a paid AI inference API.
+
+### 9. Conservative Evidence Validation
+
+Generated AI suggestions undergo source and topic relevance checks before being displayed as validated suggestions.
+
+If a suggestion fails validation, it is rejected.
+
+The deterministic analysis engine remains available even when the AI model produces no acceptable suggestions.
+
+### 10. Responsive User Interface
+
+The platform includes:
+
+- Responsive multipage navigation
+- Dedicated analysis workspace
+- Project management dashboard
+- Collaboration workspace
+- Evidence and clarification panels
+- Export interface
+- Mobile-friendly layouts
+
+---
 
 ## Round 3 Commitments
 
-### 1. Client Reply Re-analysis
+All three improvements promised during the previous round have been implemented.
 
-Incorporate client clarification responses into the
-existing analysis and resolve outstanding decisions.
+| Round 2 Commitment | Round 3 Implementation | Status |
+|--------------------|------------------------|--------|
+| Client reply re-analysis | Preview and apply client replies with readiness comparison | Completed |
+| Explainable readiness scoring | Weighted scoring, component breakdown and conflict safeguards | Completed |
+| Professional document exports | PDF, Markdown and client clarification messages | Completed |
 
-### 2. Explainable Project Readiness Score
+### Additional Round 3 Improvements
 
-Provide a transparent 0-100% decision-completeness
-indicator with actionable improvement recommendations.
+Beyond the original commitments, we implemented:
 
-### 3. Professional Document Exports
+- Authenticated cloud collaboration
+- Supabase database access controls
+- Browser-based AI inference
+- Conservative AI evidence validation
+- Deterministic fallback mechanism
+- Premium responsive interface
+- Expanded regression testing
+- Production deployment
+- Initial rendering improvements
 
-Generate downloadable PDF and Markdown specifications
-and share-ready client communication.
+---
 
-## Project Status
+## System Architecture
 
-Round 2 functional prototype.
+```mermaid
+flowchart TD
+    A[Client Request and Clarification Replies] --> B[Deterministic Analysis Engine]
+    B --> C[Requirement Extraction]
+    B --> D[Conflict Detection]
+    C --> E[Evidence and Readiness Scoring]
+    D --> E
+    E --> F[Project Workspace]
+    F --> G[Clarification Workflow]
+    G --> H[Client Reply Re-analysis]
+    H --> B
+    F --> I[PDF and Markdown Exports]
+    F --> J[Browser Local Storage]
+    A --> K[Optional Local Qwen Inference]
+    K --> L[Source and Topic Validation]
+    L --> M[Validated Advisory Suggestions or Rule-based Fallback]
+    N[Cloud Collaboration Workspace] <--> O[Supabase Authentication]
+    N <--> P[PostgreSQL and Row Level Security]
+    N --> K
+```
 
-## Credits
+The deterministic engine remains responsible for the official readiness score.
 
-Developed by Team Prompt Pirates.
+The AI layer provides advisory assistance without directly modifying the scoring system.
 
-Krishna Singh and Divyanshu Gupta.
+Cloud collaboration operates as a separate authenticated workflow.
 
-## Round 3 product edition
+---
 
-The original workflow is extended with client reply preview and application,
-explainable readiness scoring, Markdown download, browser Save as PDF,
-and editable client clarification messages. Original requests are preserved
-when replies are appended. Conflicts require human review.
+## Technology Stack
 
-Readiness weights: scope 25, budget 15, timeline 15, decisions 20,
-clarity 15, conflicts 10. Missing scope, conflicts and missing budget or
- timeline cap the score at 39, 69 and 79 respectively. This is a heuristic,
-not a validated probability of project success.
+| Layer | Technology |
+|-------|------------|
+| Frontend | HTML5, CSS3, JavaScript |
+| Visual Assets | SVG |
+| Analysis Engine | Independent JavaScript Rule Engine |
+| Local Storage | Browser Local Storage |
+| AI Model | Qwen 2.5 0.5B Instruct |
+| AI Runtime | WebLLM |
+| Hardware Acceleration | WebGPU |
+| Background Processing | Web Workers |
+| Authentication | Supabase Auth |
+| Database | PostgreSQL |
+| Database Security | Row Level Security |
+| Automated Testing | Node.js |
+| Deployment | GitHub Pages |
+| Version Control | GitHub |
 
-Architecture: index.html and style.css provide the interface; engine.js
-handles rule-based analysis, scoring, comparison and document content;
-script.js manages the browser workflow, local storage and exports.
+---
 
-Run `node tests.js` for 18 original and 12 additional regression tests.
-Browser interaction and print layout require manual verification.
+## How It Works
 
-Future roadmap: explicit decision supersession, version history,
-expanded language coverage and collaborative approval workflows.
+1. Enter an unstructured client request.
+2. Analyse the request using the deterministic engine.
+3. Extract requirements, constraints and exclusions.
+4. Identify missing information and contradictions.
+5. Calculate the project readiness score.
+6. Generate clarification questions.
+7. Collect additional information from the client.
+8. Preview and apply the client reply.
+9. Review the updated readiness score.
+10. Export the final project brief or share the project through the cloud workspace.
 
-## Studio Pro 2.0 upgrade
-Open index.html using Live Server. Premium illustrations and cursor effects work locally. Collaboration is optional: create a Supabase project, execute cloud.sql in SQL Editor, enable email authentication, then enter the project URL and publishable key on Collaboration. Register two accounts and use the displayed account UUID to add a collaborator. Refresh to retrieve shared updates. No realtime or revision history is implemented; concurrent edits are last-write-wins. Cloud setup and access policies require live verification. Never use a service-role key in the browser. The local rule engine is retained; no external AI integration is included.
+---
+
+## Getting Started
+
+### Option 1: Use the Live Application
+
+Visit:
+
+https://krishnasinghrajpoot.github.io/BriefReady-Studio-Pro-2/
+
+Open the Workspace and select the judge demo or enter your own client request.
+
+The core analysis workflow does not require an account or an AI API key.
+
+### Option 2: Run Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/krishnasinghrajpoot/BriefReady-Studio-Pro-2.git
+```
+
+Navigate to the project folder:
+
+```bash
+cd BriefReady-Studio-Pro-2
+```
+
+Open the folder in Visual Studio Code.
+
+Launch `index.html` using the Live Server extension or another local HTTP server.
+
+Node.js is required for automated testing, but not for running the browser application.
+
+---
+
+## Example Project Request
+
+> We need a mobile-friendly e-commerce website with product listings, a shopping cart and online payments. Advanced analytics may be added later. Our approved budget is ₹60,000, and the project must be delivered within four weeks. Customer login is not required.
+
+BriefReady identifies:
+
+- Required e-commerce functionality
+- Mobile responsiveness
+- Approved budget
+- Four-week delivery timeline
+- Optional future analytics
+- Explicit exclusion of customer login
+- Outstanding implementation decisions
+
+The user can then review clarification questions, enter client replies and generate a structured project brief.
+
+---
+
+## Judge Demonstration
+
+For the complete product experience:
+
+1. Open the live website.
+2. Navigate to Workspace.
+3. Run the built-in judge demo.
+4. Review the readiness score and evidence.
+5. Inspect missing requirements and clarification questions.
+6. Enter a client reply.
+7. Compare the original and updated readiness scores.
+8. Generate a PDF or Markdown report.
+9. Open the Collaboration workspace.
+10. Demonstrate shared project access using authenticated accounts.
+11. Load the optional local AI model on a compatible browser.
+
+---
+
+## Testing and Validation
+
+The project has undergone automated regression testing and manual production checks.
+
+### Automated Regression Testing
+
+Run the test suite:
+
+```bash
+node tests.js
+```
+
+Recorded results:
+
+| Metric | Result |
+|--------|-------:|
+| Total Tests | 43 |
+| Passed | 43 |
+| Failed | 0 |
+| Pass Rate | 100% |
+
+The regression suite covers core analysis engine behaviour, including requirement extraction, scoring, conflicts and project constraints.
+
+### Production Testing
+
+All eight production checks were reported complete by the team.
+
+| Functionality | Result |
+|---------------|--------|
+| Judge Demo | Passed |
+| Readiness Scoring | Passed |
+| Client Reply Re-analysis | Passed |
+| PDF Export | Passed |
+| Markdown Export | Passed |
+| Cloud Authentication | Passed |
+| Saved Cloud Projects | Passed |
+| Local AI Execution | Passed |
+
+### Mobile Testing
+
+The following pages were visually tested using Chrome's iPhone 16 device emulation:
+
+- Homepage
+- Workspace
+- Collaboration
+
+The visible layouts adapted to the mobile viewport.
+
+Physical-device compatibility has not been comprehensively tested.
+
+### Cloud Access Testing
+
+Cloud collaboration was tested using multiple authenticated accounts.
+
+Testing included:
+
+- Project creation
+- Authorized collaborator access
+- Shared project updates
+- Unauthorized account isolation
+- Database access restrictions
+
+These checks are not a formal security audit.
+
+---
+
+## AI Performance Observations
+
+The local AI workflow was optimized during Round 3 development.
+
+| Version | Recorded Analysis Time |
+|---------|-----------------------:|
+| Original AI Implementation | 28.0 seconds |
+| First Optimization | 8.7 seconds |
+| Final Implementation | 8.8 seconds |
+
+The final recorded run represents a 68.6% reduction in analysis time compared with the original run.
+
+These measurements were obtained from individual test runs on the development laptop and should not be interpreted as a universal performance benchmark.
+
+### Reliability Over Unverified Output
+
+In the final AI validation test:
+
+- Seven generated suggestions were rejected.
+- No generated suggestions passed validation.
+- Rule-based clarification questions remained available.
+- The core analysis workflow continued functioning.
+- The model reached its output limit.
+
+This demonstrates the conservative fallback behaviour of the system rather than validated AI accuracy.
+
+---
+
+## Cloud Collaboration Setup
+
+The deployed demonstration uses a configured Supabase project.
+
+For an independent deployment:
+
+1. Create a Supabase project.
+2. Open the Supabase SQL Editor.
+3. Execute the provided `cloud.sql` schema.
+4. Enable email authentication.
+5. Configure the application Site URL.
+6. Add the exact collaboration page redirect URL.
+7. Configure the Supabase project URL and publishable key in the frontend.
+
+Never expose a service-role key, database password or other private credentials in frontend code.
+
+### Production URL
+
+```text
+https://krishnasinghrajpoot.github.io/BriefReady-Studio-Pro-2/
+```
+
+### Authentication Redirect
+
+```text
+https://krishnasinghrajpoot.github.io/BriefReady-Studio-Pro-2/collaboration.html
+```
+
+### Database Access Controls
+
+The database uses Row Level Security to restrict project access to owners and authorized collaborators.
+
+Collaborator addition is restricted to project owners.
+
+Authenticated users cannot change project ownership through ordinary table updates.
+
+---
+
+## Repository Structure
+
+```text
+BriefReady-Studio-Pro-2/
+│
+├── index.html
+├── features.html
+├── workspace.html
+├── analysis.html
+├── clarifications.html
+├── exports.html
+├── projects.html
+├── collaboration.html
+├── about.html
+│
+├── engine.js
+├── script.js
+├── collaboration.js
+├── ai.js
+├── ai-worker.js
+├── tests.js
+│
+├── style.css
+├── hero.svg
+├── flow.svg
+├── cloud.sql
+├── readme.md
+│
+└── Additional premium interface assets
+```
+
+### Important Files
+
+| File | Purpose |
+|------|---------|
+| `engine.js` | Requirement analysis and readiness scoring |
+| `script.js` | Application interactions, storage and exports |
+| `collaboration.js` | Authentication and cloud project management |
+| `ai.js` | Local AI integration and evidence validation |
+| `ai-worker.js` | Background AI processing |
+| `cloud.sql` | Database schema and access policies |
+| `tests.js` | Automated regression tests |
+
+---
+
+## Privacy and Security
+
+BriefReady follows a local-first approach for its core analysis workflow.
+
+- Deterministic analysis runs inside the browser.
+- Optional AI inference runs locally on compatible devices.
+- Cloud projects are stored in Supabase when users choose the collaboration workflow.
+- Database access is restricted through authentication and Row Level Security.
+- External model assets and dependencies require network access.
+- Private client information should not be used in public demonstrations.
+
+---
+
+## Current Limitations
+
+- Complex or ambiguous natural language may require manual review.
+- Evidence matching cannot guarantee complete semantic accuracy.
+- Local AI requires compatible WebGPU hardware and browser support.
+- Initial AI model downloads require internet access.
+- AI-generated suggestions may be rejected by conservative validation.
+- Cloud synchronization uses refresh-based updates rather than realtime co-editing.
+- Revision history and conflict-aware concurrent editing are not currently implemented.
+- Mobile testing is limited to browser emulation.
+- Readiness scores represent decision completeness, not guaranteed project success.
+
+---
+
+## Future Roadmap
+
+### Near Term
+
+- Expand requirement extraction coverage.
+- Improve natural language interpretation.
+- Expand evidence relevance testing.
+- Improve local AI output reliability.
+- Introduce explicit decision supersession.
+
+### Next Release
+
+- Project revision history
+- Realtime collaboration
+- Conflict-aware cloud synchronization
+- Improved accessibility
+- Additional export templates
+
+### Long-Term Vision
+
+- Client approval workflows
+- Project management integrations
+- Organization-level workspaces
+- Collaborative requirement reviews
+- Advanced project readiness analytics
+- Multilingual requirement analysis
+
+---
+
+## Target Users
+
+BriefReady is designed for:
+
+- Freelance developers
+- Software development agencies
+- Product managers
+- Startup teams
+- Student development teams
+- Independent consultants
+- Small businesses
+
+The platform is particularly useful for teams that receive project requirements through informal messages, emails and conversations.
+
+---
+
+## Team Prompt Pirates
+
+Built for CodeAstra Round 3.
+
+| Team Member |
+|-------------|
+| Krishna Singh |
+| Divyanshu Gupta |
+
+The team worked across requirement analysis, application development, interface design, cloud integration, AI implementation, testing and deployment.
+
+---
+
+## Conclusion
+
+BriefReady Studio Pro 2.0 brings together structured requirement analysis, explainable scoring, evidence validation, professional exports and collaborative project management.
+
+The platform prioritizes clarity, transparency and reliable project preparation over unsupported automated conclusions.
+
+Our objective is simple: help teams resolve uncertainty before development begins.
+
+---
+
+**BriefReady Studio Pro 2.0**
+
+**Make the brief ready before the build begins.**
