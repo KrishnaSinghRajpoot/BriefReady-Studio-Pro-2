@@ -2,6 +2,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Prevent legacy layout from flashing before premium initialization. -->
+<style>html.br-initializing { background: #090b19; } html.br-initializing body { visibility: hidden; }</style>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('br-initializing');
+  function reveal() { root.classList.remove('br-initializing'); }
+  document.addEventListener('DOMContentLoaded', function () {
+    setTimeout(reveal, 0);
+  }, { once: true });
+  setTimeout(reveal, 4000); // Fail open if an external resource stalls.
+})();
+</script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cloud Collaboration | BriefReady Studio Pro</title>
