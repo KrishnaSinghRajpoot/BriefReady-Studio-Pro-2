@@ -1,4 +1,3 @@
-
 "use strict";
 
 const $ = id => document.getElementById(id);
@@ -875,3 +874,34 @@ document.querySelectorAll('a[href]').forEach(a=>{const href=a.getAttribute('href
 const mobile=element('nav','pro-mobile-nav');mobile.setAttribute('aria-label','Mobile navigation');document.querySelectorAll('.nav-links a').forEach(a=>mobile.append(a.cloneNode(true)));document.querySelector('.navbar').append(mobile);
 // Keep the score indicator in sync even when restored before the observer fires.
 $('actualRing').style.setProperty('--score',$('r3Score').textContent||'0%');
+
+// Active project context — peer feedback improvement.
+if (['analysis', 'clarifications', 'exports'].includes(route)) {
+    const context = element('section', 'active-project-context');
+    context.setAttribute('aria-label', 'Active project');
+    context.style.cssText = 'display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px 20px;margin:0 0 22px;border:1px solid rgba(94,234,212,.25);border-radius:14px;background:rgba(20,184,166,.08);min-width:0';
+    const info = element('div');
+    info.style.cssText = 'min-width:0;flex:1 1 180px';
+    const label = element('div', '', 'ACTIVE PROJECT');
+    label.style.cssText = 'font-size:11px;letter-spacing:.12em;font-weight:700;color:#5eead4;margin-bottom:5px';
+    const name = element('div');
+    name.style.cssText = 'font-size:clamp(16px,2vw,22px);font-weight:700;overflow-wrap:anywhere';
+    name.setAttribute('aria-live', 'polite');
+    const hint = element('div');
+    hint.style.cssText = 'font-size:12px;color:var(--muted);margin-top:4px';
+    info.append(label, name, hint);
+    const link = element('a', '', 'Saved projects →');
+    link.href = 'projects.html';
+    link.style.cssText = 'color:#5eead4;font-size:13px;font-weight:600';
+    context.append(info, link);
+    body.querySelector('.pro-route-title').after(context);
+    function updateActiveProjectContext() {
+        name.textContent = currentAnalysis ? (projectName.value.trim() || 'Untitled project') : 'No active project';
+        hint.textContent = currentAnalysis ? 'Currently reviewing this project' : 'Create or reopen a project to begin.';
+    }
+    updateActiveProjectContext();
+    document.addEventListener('input', updateActiveProjectContext);
+    document.addEventListener('change', updateActiveProjectContext);
+    document.addEventListener('click', updateActiveProjectContext);
+    window.addEventListener('pageshow', updateActiveProjectContext);
+}
